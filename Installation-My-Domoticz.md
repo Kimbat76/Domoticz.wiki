@@ -38,7 +38,17 @@ Tips :
 1. Pour changer le password, 2 options :  
     1. suivre les recommandations dans le lien précédent
     1. utiliser le _raspi-config_  
-`raspi-config`, puis sélectionner _1 Change User Password_, un nouveau mot de passe va vous êtes demandé, 2 fois pour vérifier la frappe clavier.
+`raspi-config`, puis sélectionner _1 Change User Password_, un nouveau mot de passe va vous êtes demandé, 2 fois pour vérifier la frappe clavier. Ensuite retour à l'écran de _raspi-config_. Si vous souhaitez uniquement changer le mot de passe, vous pouvez sortir, sinon, rester dans le menu et passez à l'étape suivante.
+1. Modification des paramètres du pi. On va utiliser le _raspi-config_. Si vous n'êtes pas encore dans le menu, lancez `sudo raspi-config`
+    1. Network Options -> Hostname, et changez le hostname
+    1. Localisation Options -> Change Timezone -> Europe -> Paris
+    1. Localisation Options -> Change Keyboard Layout (si besoin, pour ma part ayant un clavier UK, je ne touche pas)
+    1. Interfacing Options -> SSH -> Yes, pour activer le server SSH
+    1. Interfacing Options -> 1-Wire -> Yes, pour activer (pas encore eu le besoin car Domoticz pas installé, mais de mémoire il va me le falloir)
+    1. Advanced Options -> Memory Split -> 32 (pour la mémoire, n'utilisant pas la partir interface GPU, 32 suffisent)
+    1. Overlay FS -> NO -> Ok -> Yes (pour éviter de casser, en cas de maj, penser à la remonter en RW) prise en compte au prochain redémarrage -> Ok
+    1. Update (pour mettre à jour de raspi-config)
+    1. Une fois fini, quittez en choisissant _Finish_
 
 très largement inspiré d'un article du [blog uggy-Système-de-fichier-Raspberry-sur-clé-USB](https://blog.uggy.org/?post/2013/04/23/Syst%C3%A8me-de-fichier-Raspberry-sur-cl%C3%A9-USB)  
 retour [Table of contents](#a-Table-of-contents)
