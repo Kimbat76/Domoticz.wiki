@@ -7,6 +7,36 @@ Je vais décrire ici le process suivi pour l'installation de Domoticz sur mon ra
 # B. Installation du système Raspbian
 1. Aller sur la page de download des images Raspbian : [raspbian images download](https://www.raspberrypi.org/downloads/raspbian/)
 2. fgdfg
+f
+f
+f
+f
+f
+f
+
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+
+f
+f
+f
+f
+f
+f
+f
+f
+f
+ff
+f
+f
 
 retour [Table of contents](#a-Table-of-contents)
 
