@@ -27,9 +27,18 @@ Dans mon cas, je possède un disque de 60 Go (enfin 60 milliard d'octets, soit �
 1. On monte la partition pi_boot pour modifier le fichier cmdline.txt.  
 On remplace `root=PARTUUID=6c586e13-02` par `root=/dev/sda2`, où _/dev/sda2_ sera la partition pi_root du disque dur USB  
 1. On monte la partition pi_root pour modifier le fichier `/etc/fstab` pour que le root_fs pointe vers _/dev/sda2_
+1. démonter toutes les partitions et insérer µSD dans le pi et brancher disque USB sur le pi.
 
 Tips :
 * _améliorer pour utiliser les PARTUUID, avec un script qui pourra changer le lien vers cmdline.txt en fonction de la partition prod ou test qu'on souhaite utiliser_
+* indiquer les étapes pour renommer les labels des partitions.
+## 3. 1er démarrage du raspberry
+1. Au 1er démarrage, il indiquera un message d'avertissement d'impossibilité d'étendre la partition. Accepter.
+1. Au 2nd démarrage, logguer vous avec le compte _pi_ et le password par défaut _raspberry_ [raspbian user](https://www.raspberrypi.org/documentation/linux/usage/users.md)
+1. Pour changer le password, 2 options :  
+    1. suivre les recommandations dans le lien précédent
+    1. utiliser le _raspi-config_  
+`raspi-config`, puis sélectionner _1 Change User Password_, un nouveau mot de passe va vous êtes demandé, 2 fois pour vérifier la frappe clavier.
 
 très largement inspiré d'un article du [blog uggy-Système-de-fichier-Raspberry-sur-clé-USB](https://blog.uggy.org/?post/2013/04/23/Syst%C3%A8me-de-fichier-Raspberry-sur-cl%C3%A9-USB)  
 retour [Table of contents](#a-Table-of-contents)
