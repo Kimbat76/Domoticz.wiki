@@ -56,5 +56,11 @@ Tips :
 très largement inspiré d'un article du [blog uggy-Système-de-fichier-Raspberry-sur-clé-USB](https://blog.uggy.org/?post/2013/04/23/Syst%C3%A8me-de-fichier-Raspberry-sur-cl%C3%A9-USB)  
 retour [Table of contents](#a-Table-of-contents)
 
+# Y. Vrac
+`mlabel ::'pi_boot_bkp' -i '/dev/sdg1'`
+`e2fsck -f -y -v -C 0 '/dev/sde2'`
+`e2image -ra -p '/dev/sdg2' '/dev/sdg4'`
+`e2label '/dev/sdg4' 'pi_root_bkp'`
+
 # Z. liens externes
 [Installation](Installation-Domoticz)
