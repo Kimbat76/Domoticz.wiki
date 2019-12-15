@@ -25,8 +25,8 @@ Dans mon cas, je possède un disque de 60 Go (enfin 60 milliard d'octets, soit �
 1. modification de l'étiquette de boot de la µSD en pi_boot. (lors du montage automatique sous Ubuntu, cela permet de les retrouver plus vite)
 1. modification de l'étiquette de root du disque externe USB en pi_root (pi_root_test pour la copie qui sert de test et pi_root_bkp pour la sauvegarde)
 1. On monte la partition pi_boot pour modifier le fichier cmdline.txt.  
-On remplace `root=PARTUUID=6c586e13-02` par `root=/dev/sda2`, où /dev/sda2 sera la partition pi_root du disque dur USB  
-1. On monte la partition pi_root pour modifier le fichier `/etc/fstab` pour que le root_fs pointe vers /dev/sda2
+On remplace `root=PARTUUID=6c586e13-02` par `root=/dev/sda2`, où _/dev/sda2_ sera la partition pi_root du disque dur USB  
+1. On monte la partition pi_root pour modifier le fichier `/etc/fstab` pour que le root_fs pointe vers _/dev/sda2_
 
 Tips :
 * _améliorer pour utiliser les PARTUUID, avec un script qui pourra changer le lien vers cmdline.txt en fonction de la partition prod ou test qu'on souhaite utiliser_
