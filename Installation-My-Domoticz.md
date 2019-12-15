@@ -2,10 +2,13 @@ Je vais décrire ici le process suivi pour l'installation de Domoticz sur mon ra
 
 # A. Table of contents
 * [B. Installation du système Raspbian](#b-installation-du-syst%C3%A8me-raspbian)
+    * [B.1. Copie système Raspbian](#b1-copie-syst%C3%A8me-Raspbian)
+    * [B.2. Configuration pour utilisation disque dur externe USB](#b2-configuration-pour-utilisation-disque-dur-externe-usb)
+    * [B.3. 1er démarrage du raspberry](#b3-1er-d%C3%A9marrage-du-raspberry)
 * [Z. liens externes](#z-liens-externes)
 
 # B. Installation du système Raspbian
-## 1. copie système Raspbian
+## B.1. Copie système Raspbian
 1. Aller sur la page des downloads des images Raspbian : [raspbian images download](https://www.raspberrypi.org/downloads/raspbian/)
 1. Télécharger l'image lite
 1. Une fois récupérer sur son ordinateur, décompresser le zip
@@ -17,7 +20,7 @@ Je vais décrire ici le process suivi pour l'installation de Domoticz sur mon ra
 NB :
 * chemin du fichier img à adapter selon le lieu où vous avez télécharger l'image à l'étape précédente  
 * device de la carte sd _/dev/sds_ ou du disque USB _/dev/sdh_ à adapter en fonction de votre ordinateur (commande pour aider à identifier votre périphérique `lsblk -d -o NAME,SIZE,MODEL`)
-## 2.Configuration pour utilisation disque dur externe USB
+## B.2. Configuration pour utilisation disque dur externe USB
 1. Sous Gparted, suppression de la partition root_fs de la carte µSD (partition _/dev/sds2_).  
 Ignorer les avertissements d'une partition qui déborde de la taille du support si comme moi vous avez pris une carte de 1 Go
 1. Sous Gparted, extension de la partition root_fs du disque dur USB (partition _/dev/sdh2_).  
@@ -32,7 +35,7 @@ On remplace `root=PARTUUID=6c586e13-02` par `root=/dev/sda2`, où _/dev/sda2_ se
 Tips :
 * _améliorer pour utiliser les PARTUUID, avec un script qui pourra changer le lien vers cmdline.txt en fonction de la partition prod ou test qu'on souhaite utiliser_
 * indiquer les étapes pour renommer les labels des partitions.
-## 3. 1er démarrage du raspberry
+## B.3. 1er démarrage du raspberry
 1. Au 1er démarrage, il indiquera un message d'avertissement d'impossibilité d'étendre la partition. Accepter.
 1. Au 2nd démarrage, logguer vous avec le compte _pi_ et le password par défaut _raspberry_ [raspbian user](https://www.raspberrypi.org/documentation/linux/usage/users.md)
 1. Pour changer le password, 2 options :  
