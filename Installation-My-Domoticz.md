@@ -5,6 +5,7 @@ Je vais décrire ici le process suivi pour l'installation de Domoticz sur mon ra
     * [B.1. Copie système Raspbian](#b1-copie-syst%C3%A8me-Raspbian)
     * [B.2. Configuration pour utilisation disque dur externe USB](#b2-configuration-pour-utilisation-disque-dur-externe-usb)
     * [B.3. 1er démarrage du raspberry](#b3-1er-d%C3%A9marrage-du-raspberry)
+* [C. Installation Domoticz](#c-installation-domoticz)
 * [Z. liens externes](#z-liens-externes)
 
 # B. Installation du système Raspbian
@@ -37,7 +38,8 @@ Tips :
 * indiquer les étapes pour renommer les labels des partitions.
 ## B.3. 1er démarrage du raspberry
 1. Au 1er démarrage, il indiquera un message d'avertissement d'impossibilité d'étendre la partition. Accepter.
-1. Au 2nd démarrage, logguer vous avec le compte _pi_ et le password par défaut _raspberry_ [raspbian user](https://www.raspberrypi.org/documentation/linux/usage/users.md)
+1. Au 2nd démarrage, logguer vous avec le compte _pi_ et le password par défaut _raspberry_ [raspbian user](https://www.raspberrypi.org/documentation/linux/usage/users.md) ou [Initial Raspberry Pi Setup
+](https://www.domoticz.com/wiki/Initial_Raspberry_Pi_Setup)
 1. Pour changer le password, 2 options :  
     1. suivre les recommandations dans le lien précédent
     1. utiliser le _raspi-config_  
@@ -52,9 +54,19 @@ Tips :
     1. Overlay FS -> NO -> Ok -> Yes (pour éviter de casser, en cas de maj, penser à la remonter en RW) prise en compte au prochain redémarrage -> Ok
     1. Update (pour mettre à jour de raspi-config)
     1. Une fois fini, quittez en choisissant _Finish_
+1. Update the raspbian OS to the latest version
+    1. ` sudo apt-get update`
+    1. ` sudo apt-get upgrade` (pensez à remonter votre FS /boot en rw pour éviter les erreurs d'accès).
 
 très largement inspiré d'un article du [blog uggy-Système-de-fichier-Raspberry-sur-clé-USB](https://blog.uggy.org/?post/2013/04/23/Syst%C3%A8me-de-fichier-Raspberry-sur-cl%C3%A9-USB)  
-retour [Table of contents](#a-Table-of-contents)
+
+[retour Table of contents](#a-Table-of-contents)
+
+# C. Installation Domoticz
+L'installation de Domoticz est faite selon la page [Install Domoticz du Wiki](https://www.domoticz.com/wiki/Raspberry_Pi#Install_Domoticz)
+`curl -L https://install.domoticz.com | bash`
+
+[retour Table of contents](#a-Table-of-contents)
 
 # Y. Vrac
 `mlabel ::'pi_boot_bkp' -i '/dev/sdg1'`
@@ -64,3 +76,5 @@ retour [Table of contents](#a-Table-of-contents)
 
 # Z. liens externes
 [Installation](Installation-Domoticz)
+
+[retour Table of contents](#a-Table-of-contents)
