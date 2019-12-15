@@ -5,13 +5,31 @@ Je vais décrire ici le process suivi pour l'installation de Domoticz sur mon ra
 * [Z. liens externes](#z-liens-externes)
 
 # B. Installation du système Raspbian
+## 1. copie système Raspbian
 1. Aller sur la page des downloads des images Raspbian : [raspbian images download](https://www.raspberrypi.org/downloads/raspbian/)
 1. Télécharger l'image lite
 1. Une fois récupérer sur son ordinateur, décompresser le zip
-1. dans un premier temps, copier les 100 premiers Mo sur la carte microSD  
-`sudo dd if=/home/user/download/2019-09-26-raspbian-buster-lite.img of=/dev/sdi bs=1M count=100 && sudo sync`  
-**NB :** chemin du fichier img à adapter selon le lieu où vous avez télécharger l'image à l'étape précédente  
-device de la carte sd _dev/sdi_ à adapter en fonction de votre ordinateur (commande pour aider à identifier votre périphérique `lsblk -d -o NAME,SIZE,MODEL`)
+1. dans un premier temps, copier les 100 premiers Mo sur la carte µSD  
+`sudo dd if=/home/user/download/2019-09-26-raspbian-buster-lite.img of=/dev/sds bs=1M count=100 && sudo sync`  
+1. dans un second temps, copier l'image sur un disque dur USB  
+`sudo dd if=/home/user/download/2019-09-26-raspbian-buster-lite.img | pv -tpreb | sudo dd of=/dev/sdh bs=4M && sudo sync`
+
+NB :
+* chemin du fichier img à adapter selon le lieu où vous avez télécharger l'image à l'étape précédente  
+* device de la carte sd _/dev/sds_ ou du disque USB _/dev/sdh_ à adapter en fonction de votre ordinateur (commande pour aider à identifier votre périphérique `lsblk -d -o NAME,SIZE,MODEL`)
+## 2.Configuration pour utilisation disque dur externe USB
+1. Sous Gparted, suppression de la partition root_fs de la carte µSD (partition _/dev/sds2_).  
+Ignorer les avertissements d'une partition qui déborde de la taille du support si comme moi vous avez pris une carte de 1 Go
+1. Sous Gparted, extension de la partition root_fs du disque dur USB (partition _/dev/sdh2_).  
+Dans mon cas, je possède un disque de 60 Go (enfin 60 milliard d'octets, soit à peine 56 Go), afin de pouvoir dupliquer pour faire des tests et avoir une partition de backup, j'ai agrandi la partition root_fs à 15 Go. L'idée est de dupliqué la partition _/dev/sdh2_ en _/dev/sdh3_ pour du test et _/dev/sdh4_ pour du backup. Je détaillerai cela dans un prochain paragraphe/page.
+1. modification de l'étiquette de boot de la µSD en pi_boot. (lors du montage automatique sous Ubuntu, cela permet de les retrouver plus vite)
+1. modification de l'étiquette de root du disque externe USB en pi_root (pi_root_test pour la copie qui sert de test et pi_root_bkp pour la sauvegarde)
+1. On monte la partition pi_boot pour modifier le fichier cmdline.txt.  
+On remplace `root=PARTUUID=6c586e13-02` par `root=/dev/sda2`, où /dev/sda2 sera la partition pi_root du disque dur USB  
+1. On monte la partition pi_root pour modifier le fichier `/etc/fstab` pour que le root_fs pointe vers /dev/sda2
+
+Tips :
+* _améliorer pour utiliser les PARTUUID, avec un script qui pourra changer le lien vers cmdline.txt en fonction de la partition prod ou test qu'on souhaite utiliser_
 
 très largement inspiré d'un article du [blog uggy-Système-de-fichier-Raspberry-sur-clé-USB](https://blog.uggy.org/?post/2013/04/23/Syst%C3%A8me-de-fichier-Raspberry-sur-cl%C3%A9-USB)  
 retour [Table of contents](#a-Table-of-contents)
