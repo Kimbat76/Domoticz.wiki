@@ -6,6 +6,8 @@ Je vais décrire ici le process suivi pour l'installation de Domoticz sur mon ra
     * [B.2. Configuration pour utilisation disque dur externe USB](#b2-configuration-pour-utilisation-disque-dur-externe-usb)
     * [B.3. 1er démarrage du raspberry](#b3-1er-d%C3%A9marrage-du-raspberry)
 * [C. Installation Domoticz](#c-installation-domoticz)
+    * [C.1. Installation Domoticz]()
+    * [C.2. Configuration de Domoticz]()
 * [Z. liens externes](#z-liens-externes)
 
 # B. Installation du système Raspbian
@@ -62,16 +64,32 @@ très largement inspiré d'un article du [blog uggy-Système-de-fichier-Raspberr
 
 [retour Table of contents](#a-Table-of-contents)
 
-# C. Installation Domoticz
-L'installation de Domoticz est faite selon la page [Install Domoticz du Wiki](https://www.domoticz.com/wiki/Raspberry_Pi#Install_Domoticz)
+# C. Installation et configuration de Domoticz
+## C.1. Installation de Domoticz
+L'installation de Domoticz est faite selon la page [Install Domoticz du Wiki](https://www.domoticz.com/wiki/Raspberry_Pi#Install_Domoticz)  
 `curl -L https://install.domoticz.com | bash`
+
+## C.2. Configuration de Domoticz lors de l'installation
+A la fin de l'installation, on rentre dans un menu de configuration.
+1. Valider par _ok_ sur l'avertissement qu'il faut une adresse IP fixe. Dans mon cas, cela est servi par le serveur DHCP qui réserve toujours la même adresse IP à mon Domoticz
+1. Choix des services HTTP. Ne conserver que le service HTTPS
+1. Port du HTTPS, conserver 443
+1. Répertoire d'installation, conserver /home/pi/domoticz
+NB : log dans /etc/domoticz
+
+## C.3.Configuration de Domoticz depuis l'interface à la 1ère connexion
+1. Menu setup (tournevis & clé) -> Settings
+    1. System -> User Interface : Language à _French_
+1. Apply Settings
+1. Menu setup -> Hardware
 
 [retour Table of contents](#a-Table-of-contents)
 
 # Y. Vrac
-`mlabel ::'pi_boot_bkp' -i '/dev/sdg1'`
-`e2fsck -f -y -v -C 0 '/dev/sde2'`
-`e2image -ra -p '/dev/sdg2' '/dev/sdg4'`
+`fsck.fat -a -w -v '/dev/sde1'`  
+`mlabel ::'pi_boot_bkp' -i '/dev/sdg1'`  
+`e2fsck -f -y -v -C 0 '/dev/sde2'`  
+`e2image -ra -p '/dev/sdg2' '/dev/sdg4'`  
 `e2label '/dev/sdg4' 'pi_root_bkp'`
 
 # Z. liens externes
